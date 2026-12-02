@@ -87,7 +87,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: context.card,
+        backgroundColor: Colors.white,
         title: const Text('Panduan ukuran'),
         content: const Text(
           'Ukuran memakai standar EU. Ukur panjang kaki dari tumit sampai '
@@ -107,13 +107,11 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
   @override
   Widget build(BuildContext context) {
     final product = widget.product;
-    final screenWidth = MediaQuery.sizeOf(context).width;
-    final isWideScreen = screenWidth >= _kWideBreakpoint;
 
     return Scaffold(
-      backgroundColor: context.sand,
+      backgroundColor: AppColors.sand,
       appBar: AppBar(
-        backgroundColor: context.sand,
+        backgroundColor: AppColors.sand,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         title: const SoleaLogo(iconSize: 30),
@@ -124,13 +122,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           const SizedBox(width: 8),
         ],
       ),
-      bottomNavigationBar: isWideScreen
-          ? null
-          : _MobileStickyCartBar(
-              product: product,
-              selectedSize: _selectedSize,
-              onAddToCart: _addToCart,
-            ),
       body: StreamBuilder<List<_Review>>(
         stream: _reviewStream,
         builder: (context, snapshot) {
@@ -165,7 +156,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
               );
 
               return SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(pad, 8, pad, wide ? 48 : 28),
+                padding: EdgeInsets.fromLTRB(pad, 8, pad, 48),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 1100),
@@ -218,62 +209,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
   }
 }
 
-class _MobileStickyCartBar extends StatelessWidget {
-  final Product product;
-  final int? selectedSize;
-  final VoidCallback onAddToCart;
-
-  const _MobileStickyCartBar({
-    required this.product,
-    required this.selectedSize,
-    required this.onAddToCart,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final surfaceColor = Theme.of(context).colorScheme.surface;
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: surfaceColor,
-        border: Border(top: BorderSide(color: context.line)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-          child: Row(
-            children: [
-              _WishlistButton(product: product),
-              const SizedBox(width: 12),
-              Expanded(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 52),
-                  child: ElevatedButton.icon(
-                    onPressed: onAddToCart,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: context.ink,
-                      minimumSize: const Size(double.infinity, 52),
-                    ),
-                    icon: const Icon(Icons.shopping_bag_outlined, size: 18),
-                    label: Text(
-                      selectedSize == null
-                          ? 'Tambah ke keranjang'
-                          : 'Tambah ke keranjang (EU $selectedSize)',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 // ============================================================
 // APP BAR & BREADCRUMB
 // ============================================================
@@ -310,13 +245,13 @@ class _Breadcrumb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = TextStyle(fontSize: 12, color: context.muted);
-    final chevron =
-        Icon(Icons.chevron_right_rounded, size: 15, color: context.muted);
+    const style = TextStyle(fontSize: 12, color: AppColors.muted);
+    const chevron =
+        Icon(Icons.chevron_right_rounded, size: 15, color: AppColors.muted);
 
     return Row(
       children: [
-        Text('Beranda', style: style),
+        const Text('Beranda', style: style),
         chevron,
         Text(product.category, style: style),
         chevron,
@@ -325,7 +260,7 @@ class _Breadcrumb extends StatelessWidget {
             product.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: style.copyWith(color: context.ink),
+            style: style.copyWith(color: AppColors.ink),
           ),
         ),
       ],
@@ -360,11 +295,11 @@ class _Gallery extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final emptyIcon = Center(
+    const emptyIcon = Center(
       child: Icon(
         Icons.image_not_supported_outlined,
         size: 60,
-        color: context.muted,
+        color: AppColors.muted,
       ),
     );
 
@@ -467,7 +402,7 @@ class _Thumb extends StatelessWidget {
               color: _kImageBg,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
-                color: selected ? context.ink : Colors.transparent,
+                color: selected ? AppColors.ink : Colors.transparent,
                 width: 1.5,
               ),
             ),
@@ -504,17 +439,17 @@ class _MoreThumb extends StatelessWidget {
             height: size,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: context.card,
+              color: Colors.white,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: context.line),
+              border: Border.all(color: AppColors.line),
             ),
             child: Text(
               '+$count lagi',
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: context.ink,
+                color: AppColors.ink,
               ),
             ),
           ),
@@ -551,10 +486,6 @@ class _InfoPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
-    final showInlineCartButtons =
-        MediaQuery.sizeOf(context).width >= _kWideBreakpoint;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -564,14 +495,14 @@ class _InfoPanel extends StatelessWidget {
               width: 28,
               height: 28,
               alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: context.forest,
+              decoration: const BoxDecoration(
+                color: AppColors.forest,
                 shape: BoxShape.circle,
               ),
-              child: Text(
+              child: const Text(
                 'S',
                 style: TextStyle(
-                  color: onPrimaryColor,
+                  color: Colors.white,
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
                 ),
@@ -583,25 +514,21 @@ class _InfoPanel extends StatelessWidget {
               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
             ),
             const Spacer(),
-            Flexible(
-              child: Text(
-                product.category,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 12, color: context.muted),
-              ),
+            Text(
+              product.category,
+              style: const TextStyle(fontSize: 12, color: AppColors.muted),
             ),
           ],
         ),
         const SizedBox(height: 16),
         Text(
           product.name,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 28,
             height: 1.15,
             fontWeight: FontWeight.w700,
             letterSpacing: -0.5,
-            color: context.ink,
+            color: AppColors.ink,
           ),
         ),
         const SizedBox(height: 10),
@@ -610,38 +537,32 @@ class _InfoPanel extends StatelessWidget {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onReviewsTap,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 32),
-              child: Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
-                runSpacing: 4,
-                children: [
-                  _Stars(rating: rating, size: 16),
-                  Text(
-                    reviews.total == 0
-                        ? 'Belum ada ulasan'
-                        : '${reviews.total} ulasan',
-                    style:
-                        TextStyle(fontSize: 12, color: context.muted),
-                  ),
-                ],
-              ),
+            child: Row(
+              children: [
+                _Stars(rating: rating, size: 16),
+                const SizedBox(width: 8),
+                Text(
+                  reviews.total == 0
+                      ? 'Belum ada ulasan'
+                      : '${reviews.total} ulasan',
+                  style: const TextStyle(fontSize: 12, color: AppColors.muted),
+                ),
+              ],
             ),
           ),
         ),
         const SizedBox(height: 20),
         Text(
           formatRupiah(product.price),
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 30,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.5,
-            color: context.ink,
+            color: AppColors.ink,
           ),
         ),
         const SizedBox(height: 28),
-        Row(
+        const Row(
           children: [
             Text(
               'Ukuran',
@@ -650,7 +571,7 @@ class _InfoPanel extends StatelessWidget {
             SizedBox(width: 6),
             Text(
               'EU',
-              style: TextStyle(fontSize: 12, color: context.muted),
+              style: TextStyle(fontSize: 12, color: AppColors.muted),
             ),
           ],
         ),
@@ -671,52 +592,46 @@ class _InfoPanel extends StatelessWidget {
         TextButton(
           onPressed: onSizeGuide,
           style: TextButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-            minimumSize: const Size(48, 48),
-            tapTargetSize: MaterialTapTargetSize.padded,
+            padding: EdgeInsets.zero,
+            minimumSize: const Size(0, 32),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             alignment: Alignment.centerLeft,
-            textStyle:
-                const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+            textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
           ),
           child: const Text('Panduan ukuran'),
         ),
-        if (showInlineCartButtons) ...[
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 52),
-                  child: ElevatedButton.icon(
-                    onPressed: onAddToCart,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: context.ink,
-                      minimumSize: const Size(double.infinity, 52),
-                    ),
-                    icon: const Icon(Icons.shopping_bag_outlined, size: 18),
-                    label: const Text('Tambah ke keranjang'),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: SizedBox(
+                height: 52,
+                child: ElevatedButton.icon(
+                  onPressed: onAddToCart,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.ink,
                   ),
+                  icon: const Icon(Icons.shopping_bag_outlined, size: 18),
+                  label: const Text('Tambah ke keranjang'),
                 ),
               ),
-              const SizedBox(width: 12),
-              _WishlistButton(product: product),
-            ],
-          ),
-        ],
+            ),
+            const SizedBox(width: 12),
+            _WishlistButton(product: product),
+          ],
+        ),
         const SizedBox(height: 14),
         Row(
           children: [
-            Icon(
+            const Icon(
               Icons.local_shipping_outlined,
               size: 18,
-              color: context.muted,
+              color: AppColors.muted,
             ),
             const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                'Ongkir flat ${formatRupiah(_kShippingFlat)}',
-                style: TextStyle(fontSize: 12, color: context.muted),
-              ),
+            Text(
+              'Ongkir flat ${formatRupiah(_kShippingFlat)}',
+              style: const TextStyle(fontSize: 12, color: AppColors.muted),
             ),
           ],
         ),
@@ -738,8 +653,6 @@ class _SizeBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return Semantics(
       button: true,
       selected: selected,
@@ -750,22 +663,22 @@ class _SizeBox extends StatelessWidget {
           onTap: onTap,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 150),
-            constraints: const BoxConstraints(minWidth: 60, minHeight: 48),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            width: 60,
+            height: 44,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: selected ? context.ink : colorScheme.surface,
+              color: selected ? AppColors.ink : Colors.white,
               borderRadius: BorderRadius.circular(6),
               border: Border.all(
-                color: selected ? context.ink : context.line,
+                color: selected ? AppColors.ink : AppColors.line,
               ),
             ),
             child: Text(
               '$size',
               style: TextStyle(
                 fontSize: 15,
-                fontWeight: FontWeight.w600,
-                color: selected ? colorScheme.onPrimary : context.ink,
+                fontWeight: FontWeight.w500,
+                color: selected ? Colors.white : AppColors.ink,
               ),
             ),
           ),
@@ -788,7 +701,7 @@ class _WishlistButton extends StatelessWidget {
         return Tooltip(
           message: liked ? 'Hapus dari favorit' : 'Simpan ke favorit',
           child: Material(
-            color: context.pick(const Color(0xFFE9E7E1), const Color(0xFF2B312E)),
+            color: const Color(0xFFE9E7E1),
             borderRadius: BorderRadius.circular(10),
             child: InkWell(
               borderRadius: BorderRadius.circular(10),
@@ -800,7 +713,7 @@ class _WishlistButton extends StatelessWidget {
                   liked
                       ? Icons.favorite_rounded
                       : Icons.favorite_border_rounded,
-                  color: liked ? context.danger : context.ink,
+                  color: liked ? AppColors.danger : AppColors.ink,
                 ),
               ),
             ),
@@ -876,8 +789,8 @@ class _TabsSection extends StatelessWidget {
       children: [
         Container(
           width: double.infinity,
-          decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: context.line)),
+          decoration: const BoxDecoration(
+            border: Border(bottom: BorderSide(color: AppColors.line)),
           ),
           child: Row(
             children: [
@@ -936,26 +849,22 @@ class _TabLabel extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            child: Container(
-              alignment: Alignment.center,
-              padding: const EdgeInsets.only(top: 6, bottom: 10),
-              decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(
-                    color: selected ? context.ink : Colors.transparent,
-                    width: 2,
-                  ),
+          child: Container(
+            padding: const EdgeInsets.only(top: 6, bottom: 10),
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(
+                  color: selected ? AppColors.ink : Colors.transparent,
+                  width: 2,
                 ),
               ),
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? context.ink : context.muted,
-                ),
+            ),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                color: selected ? AppColors.ink : AppColors.muted,
               ),
             ),
           ),
@@ -980,10 +889,10 @@ class _DetailsContent extends StatelessWidget {
         children: [
           Text(
             product.description,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 14,
               height: 1.7,
-              color: context.ink,
+              color: AppColors.ink,
             ),
           ),
           const SizedBox(height: 24),
@@ -1012,22 +921,20 @@ class _InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: context.line)),
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: AppColors.line)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            flex: 2,
+          SizedBox(
+            width: 140,
             child: Text(
               label,
-              style: TextStyle(fontSize: 13, color: context.muted),
+              style: const TextStyle(fontSize: 13, color: AppColors.muted),
             ),
           ),
-          const SizedBox(width: 12),
           Expanded(
-            flex: 3,
             child: Text(
               value,
               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
@@ -1041,6 +948,8 @@ class _InfoRow extends StatelessWidget {
 
 // ============================================================
 // ULASAN
+// Di versi MySQL tidak ada tabel ulasan (skema 10 tabel), jadi daftar
+// ulasan selalu kosong dan form rating diganti keterangan.
 // ============================================================
 
 class _ReviewsContent extends StatelessWidget {
@@ -1065,14 +974,13 @@ class _ReviewsContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final uid = AuthController.currentUid;
-    final mine = reviews.mineFor(uid);
 
-    final form = ConstrainedBox(
+    final note = ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 440),
-      child: Text(
+      child: const Text(
         'Ulasan produk tidak tersedia pada versi MySQL '
         '(tidak ada tabel ulasan di skema 10 tabel).',
-        style: TextStyle(color: context.muted, height: 1.5),
+        style: TextStyle(color: AppColors.muted, height: 1.5),
       ),
     );
 
@@ -1083,20 +991,20 @@ class _ReviewsContent extends StatelessWidget {
           _RatingSummary(rating: rating, reviews: reviews),
           const SizedBox(height: 28),
         ],
-        form,
+        note,
       ],
     );
 
     final Widget list;
     if (failed) {
-      list = Text(
+      list = const Text(
         'Ulasan belum bisa dimuat.',
-        style: TextStyle(color: context.danger, height: 1.5),
+        style: TextStyle(color: AppColors.danger, height: 1.5),
       );
     } else if (reviews.total == 0) {
-      list = Text(
+      list = const Text(
         'Belum ada ulasan.',
-        style: TextStyle(color: context.muted),
+        style: TextStyle(color: AppColors.muted),
       );
     } else {
       list = Column(
@@ -1132,181 +1040,6 @@ class _ReviewsContent extends StatelessWidget {
   }
 }
 
-/// Form rating yang bisa ditekan: pilih bintang, tulis komentar, kirim.
-class _ReviewForm extends StatefulWidget {
-  const _ReviewForm({required this.product, required this.mine});
-
-  final Product product;
-  final _Review? mine;
-
-  @override
-  State<_ReviewForm> createState() => _ReviewFormState();
-}
-
-class _ReviewFormState extends State<_ReviewForm> {
-  static const _labels = [
-    'Buruk',
-    'Kurang bagus',
-    'Cukup',
-    'Bagus',
-    'Sangat bagus',
-  ];
-
-  late int _rating = widget.mine?.rating ?? 0;
-  late final TextEditingController _text =
-      TextEditingController(text: widget.mine?.text ?? '');
-
-  bool _touched = false;
-  bool _saving = false;
-  String? _error;
-
-  @override
-  void didUpdateWidget(covariant _ReviewForm oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Isi form dengan ulasan lama begitu datanya tiba dari Firestore,
-    // selama pengguna belum mengubah apa pun.
-    final mine = widget.mine;
-    if (!_touched && mine != null && oldWidget.mine?.rating != mine.rating) {
-      _rating = mine.rating;
-      _text.text = mine.text;
-    }
-  }
-
-  @override
-  void dispose() {
-    _text.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    if (_rating == 0) {
-      setState(() => _error = 'Tekan bintang dulu untuk memberi rating.');
-      return;
-    }
-    final messenger = ScaffoldMessenger.of(context);
-    final isUpdate = widget.mine != null;
-
-    setState(() {
-      _saving = true;
-      _error = null;
-    });
-    final error = await _ReviewRepo.save(
-      product: widget.product,
-      rating: _rating,
-      text: _text.text.trim(),
-    );
-    if (mounted) {
-      setState(() {
-        _saving = false;
-        _error = error;
-      });
-    }
-    if (error == null) {
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(isUpdate ? 'Ulasan diperbarui.' : 'Terima kasih, ulasan terkirim.'),
-        ),
-      );
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final isUpdate = widget.mine != null;
-
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: context.card,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: context.line),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            isUpdate ? 'Rating Anda' : 'Beri rating produk ini',
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 8,
-            runSpacing: 6,
-            children: [
-              RatingBar.builder(
-                initialRating: _rating.toDouble(),
-                minRating: 1,
-                itemCount: 5,
-                itemSize: 36,
-                glow: false,
-                allowHalfRating: false,
-                unratedColor: _kStarEmpty,
-                itemPadding: const EdgeInsets.only(right: 6),
-                itemBuilder: (context, _) =>
-                    const Icon(Icons.star_rounded, size: 36, color: _kStar),
-                onRatingUpdate: (value) => setState(() {
-                  _touched = true;
-                  _rating = value.round();
-                  _error = null;
-                }),
-              ),
-              if (_rating > 0)
-                Text(
-                  _labels[_rating - 1],
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: context.muted,
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          TextField(
-            controller: _text,
-            maxLines: 3,
-            maxLength: 300,
-            textInputAction: TextInputAction.newline,
-            onChanged: (_) => _touched = true,
-            decoration: const InputDecoration(
-              hintText: 'Ceritakan pengalaman Anda (opsional)',
-            ),
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: 6),
-            Text(
-              _error!,
-              style: TextStyle(fontSize: 12, color: context.danger),
-            ),
-          ],
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            height: 46,
-            child: ElevatedButton(
-              onPressed: _saving ? null : _submit,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: context.ink,
-                disabledBackgroundColor: context.ink,
-              ),
-              child: _saving
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
-                      ),
-                    )
-                  : Text(isUpdate ? 'Perbarui ulasan' : 'Kirim ulasan'),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _SortDropdown extends StatelessWidget {
   const _SortDropdown({required this.value, required this.onChanged});
 
@@ -1324,21 +1057,21 @@ class _SortDropdown extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: context.card,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: context.line),
+        border: Border.all(color: AppColors.line),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<_ReviewSort>(
           value: value,
           isDense: true,
-          dropdownColor: context.card,
+          dropdownColor: Colors.white,
           borderRadius: BorderRadius.circular(10),
           icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 18),
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w500,
-            color: context.ink,
+            color: AppColors.ink,
           ),
           items: [
             for (final entry in _labels.entries)
@@ -1384,8 +1117,8 @@ class _ReviewTile extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 18),
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: context.line)),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: AppColors.line)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1395,10 +1128,10 @@ class _ReviewTile extends StatelessWidget {
             backgroundColor: color,
             child: Text(
               name.substring(0, 1).toUpperCase(),
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: context.ink,
+                color: AppColors.ink,
               ),
             ),
           ),
@@ -1420,9 +1153,9 @@ class _ReviewTile extends StatelessWidget {
                     ),
                     Text(
                       _ago,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12,
-                        color: context.muted,
+                        color: AppColors.muted,
                       ),
                     ),
                   ],
@@ -1459,13 +1192,10 @@ class _RatingSummary extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 12,
-            runSpacing: 8,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _Stars(rating: rating, size: 28, gap: 4),
+              _Stars(rating: rating, size: 30, gap: 4),
               Text(
                 rating.toStringAsFixed(1),
                 style: const TextStyle(
@@ -1477,7 +1207,7 @@ class _RatingSummary extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Divider(height: 1, color: context.line),
+          const Divider(height: 1, color: AppColors.line),
           const SizedBox(height: 16),
           for (var star = 5; star >= 1; star--)
             _DistributionRow(
@@ -1512,7 +1242,7 @@ class _DistributionRow extends StatelessWidget {
             width: 14,
             child: Text(
               '$star',
-              style: TextStyle(fontSize: 13, color: context.muted),
+              style: const TextStyle(fontSize: 13, color: AppColors.muted),
             ),
           ),
           const SizedBox(width: 10),
@@ -1556,20 +1286,6 @@ class _Review {
   final int rating;
   final String text;
   final DateTime createdAt;
-
-  static _Review? fromMap(Map<String, dynamic> data) {
-    final rating = data['rating'];
-    if (rating is! num) return null;
-    final created = data['createdAt'];
-    return _Review(
-      userId: data['userId']?.toString() ?? '',
-      name: data['userName']?.toString() ?? 'Pengguna',
-      rating: math.min(5, math.max(1, rating.round())),
-      text: data['text']?.toString() ?? '',
-      // Null sebentar saat dokumen baru menunggu timestamp dari server.
-      createdAt: created is DateTime ? created : DateTime.now(),
-    );
-  }
 }
 
 class _ReviewData {
@@ -1592,14 +1308,6 @@ class _ReviewData {
     if (items.isEmpty) return null;
     final sum = items.fold<int>(0, (a, r) => a + r.rating);
     return sum / items.length;
-  }
-
-  _Review? mineFor(String? uid) {
-    if (uid == null) return null;
-    for (final review in items) {
-      if (review.userId == uid) return review;
-    }
-    return null;
   }
 
   List<_Review> sorted(_ReviewSort sort) {
@@ -1626,18 +1334,7 @@ class _ReviewData {
 class _ReviewRepo {
   _ReviewRepo._();
 
-  /// Produk di app ini dikenali lewat nama, jadi kuncinya dari nama produk.
-  static String keyOf(Product p) =>
-      p.name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-');
-
   /// Tidak ada tabel ulasan di skema 10 tabel, jadi selalu kosong.
   static Stream<List<_Review>> watch(Product p) =>
       Stream.value(const <_Review>[]);
-
-  static Future<String?> save({
-    required Product product,
-    required int rating,
-    required String text,
-  }) async =>
-      'Ulasan tidak tersedia pada versi MySQL.';
 }
